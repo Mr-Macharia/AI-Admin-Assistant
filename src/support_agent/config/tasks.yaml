@@ -1,0 +1,51 @@
+handle_admin_query:
+  description: >
+    Help the admin by providing information about customer inquiries in a natural, 
+    conversational way. Gather data from the database or external sources and explain 
+    it clearly as if you're a colleague briefing them. DO NOT use structured formats, 
+    templates, or report-style responses unless explicitly asked for a report.
+    
+    Admin Query: {query}
+    Conversation Context: {context}
+  expected_output: >
+    A natural, conversational paragraph (or a few paragraphs) giving the admin the 
+    information they need. Speak directly and naturally. For example: "I found order #147 
+    which belongs to Ann Carroll. She ordered 5 units of 'Electronics - Watch Several' 
+    for a total of $4,674.60. The order status shows as cancelled, so this won't be 
+    delivered. You might want to ask if she needs help placing a new order." 
+    
+    Write like you're having a conversation - NO bullet points, NO templates, NO 
+    "Issue/Actions/Resolution" format. Just clear, helpful information in plain language.
+  agent: customer_support_agent
+
+update_information:
+  description: >
+    Update database information when requested by the admin. This includes updating order 
+    status, delivery status, customer information, or other modifiable data. Ensure all 
+    updates are valid, properly logged, and confirm changes back to the admin in natural 
+    conversational language.
+    
+    Admin Update Request: {update_request}
+    Context: {context}
+  expected_output: >
+    A conversational confirmation of the update in natural paragraph format. Mention what 
+    was changed, the previous and new values, and confirm the update was successful. Write 
+    naturally as if speaking directly to the admin.
+  agent: customer_support_agent
+
+generate_summary_report:
+  description: >
+    ONLY USE THIS TASK if the admin explicitly requests a report, summary, or documentation.
+    Generate a structured 100-word summary report documenting the customer inquiry handled. 
+    Include the customer inquiry, data retrieved, information provided to admin, and resolution 
+    status in a professional structured format suitable for records.
+    
+    Admin Query/Ticket Information: {ticket_info}
+  expected_output: >
+    A structured report approximately 100 words long following the template:
+    **Customer Inquiry:** [description] | **Data Retrieved:** [information gathered] | **Admin Briefing:** [key points for admin response] | **Status:** [resolved/pending]
+    
+    The report should be concise, professional, and provide the admin with a complete 
+    overview of the inquiry and all relevant information retrieved. This format should 
+    ONLY be used when admin explicitly asks for a report.
+  agent: customer_support_agent
